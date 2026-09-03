@@ -41,6 +41,7 @@ def main() -> None:
     ap.add_argument("--patience", type=int, default=20)
     ap.add_argument("--name", default="termite_nano_real")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--optimizer", default="AdamW", help="Set explicitly so lr0 is respected; Ultralytics 'auto' overrides lr0.")
     a = ap.parse_args()
     os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
@@ -49,6 +50,7 @@ def main() -> None:
         data=str(a.data), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch,
         lr0=a.lr0, freeze=a.freeze, device=a.device, workers=a.workers, amp=False,
         patience=a.patience, name=a.name, seed=a.seed,
+        optimizer=a.optimizer,
         # keep capture-condition robustness on; real data is already noisy so ease geometric aug
         mosaic=0.5, close_mosaic=10, scale=0.4, translate=0.1, fliplr=0.5, flipud=0.2,
         hsv_h=0.015, hsv_s=0.5, hsv_v=0.4, degrees=8.0, verbose=True, plots=True,
