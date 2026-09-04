@@ -1,0 +1,4 @@
+﻿conf,num_images,fp_images,fp_boxes,false_alarm_rate,false_positives_per_image,mean_max_conf_when_fired,max_conf
+0.450,489,39,47,0.079755,0.096115,0.584053,0.852708
+0.550,489,22,25,0.044990,0.051125,0.654880,0.852708
+0.750,489,4,4,0.008180,0.008180,0.805901,0.852708
