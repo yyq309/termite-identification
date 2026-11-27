@@ -112,13 +112,16 @@ def main() -> None:
     if args.max_hard > 0:
         negatives = negatives[: args.max_hard]
 
-    expanded = []
+    # Split unique source images before applying any training weight.  The old
+    # order repeated first and split second, which put byte-identical negative
+    # images in both train and val and made validation metrics optimistic.
+    val_count = int(round(len(negatives) * args.val_ratio))
+    neg_val = negatives[:val_count]
+    neg_train_unique = negatives[val_count:]
+    neg_train = []
     for _ in range(max(1, args.repeat_hard)):
-        expanded.extend(negatives)
-    rng.shuffle(expanded)
-    val_count = int(round(len(expanded) * args.val_ratio))
-    neg_val = expanded[:val_count]
-    neg_train = expanded[val_count:]
+        neg_train.extend(neg_train_unique)
+    rng.shuffle(neg_train)
     for i, img in enumerate(neg_train):
         _copy_negative(img, args.out, "train", i, "hardneg")
     for i, img in enumerate(neg_val):
@@ -133,7 +136,11 @@ names:
     (args.out / "data.yaml").write_text(yaml_text, encoding="utf-8")
     print(f"Wrote {args.out / 'data.yaml'}")
     print(f"Positive images copied: {copied}")
-    print(f"Hard negatives: unique={len(negatives)} expanded_train={len(neg_train)} expanded_val={len(neg_val)}")
+    print(
+        "Hard negatives: "
+        f"unique={len(negatives)} unique_train={len(neg_train_unique)} "
+        f"expanded_train={len(neg_train)} unique_val={len(neg_val)}"
+    )
 
 
 if __name__ == "__main__":

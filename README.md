@@ -1,5 +1,30 @@
 # Termite Identification
 
+## 最新归档 2026 年 11 月 27 日
+
+当前机器狗白蚁检测采用 **Round05 YOLOv8m 候选权重**。本次同步是代码与模型归档，不是新增训练轮次或验收结论。
+训练在 RTX 4090 上完成；采集、切片推理、人员跟随联动和告警在 Jetson Orin 本地执行。
+
+- [模型与适用边界](models/MODEL_CARD.md)：当前 Round05 和 Round04、Round03 对照权重，使用 Git LFS。
+- [最新边缘端源码](edge/README.md)：Gemini335 彩色流、多帧确认、RTK 对齐、带框图片上传、MQTT 告警、跟随自动启停、多点发现分组、签名模型更新。
+- src/termite_detect 与 src/termite_hard_negative：训练与数据划分脚本，修正了先重复困难负样本再划分造成的泄漏。
+- research/round05 与 docs/archive：历史实验和诊断记录，保留样本划分与指标口径。
+
+**公开样例不是直接部署包。** edge 中的设备号、相机序列号、Broker 地址、域名和 CA 指纹已替换为占位值。
+密码、签名私钥、证书、现场照片与视频、定位缓存、设备输出、云端数据库均不上传。
+不要把公开样例直接覆盖到机器狗。
+
+```bash
+git lfs install
+git clone https://github.com/yyq309/termite-identification.git
+cd termite-identification
+git lfs pull --include="models/candidates/*"
+python scripts/verify_model_artifacts.py
+```
+
+校园实拍中的仿真白蚁验证不能代替活体白蚁验证。独立测试及草地困难场景见模型卡。
+以下保留最初的训练工程说明，其中“当前”等时间性表述应按对应历史阶段理解。
+
 白蚁识别训练工程的最小闭环。当前目标不是在本地训出最终模型，而是先确认数据格式、YOLO 训练调用、验证和预测链路都能跑通；正式训练再迁移到 RTX 4090 服务器。
 
 ## 当前闭环

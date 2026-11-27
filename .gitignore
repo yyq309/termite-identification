@@ -18,6 +18,29 @@ incoming_photos/
 *.engine
 *.torchscript
 
+# Deployment secrets, device evidence and generated release bundles.
+.env
+.env.*
+!.env.example
+config.mqtt.json
+config.updater.json
+config.model-update.json
+*redactions*.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.db
+*.db-shm
+*.db-wal
+*.log
+edge/output/
+edge/交付包/
+edge/certs/
+edge/deployment/usb_template/certs/
+dist/
+**/_*backups/
+
 # OS/editor noise
 .DS_Store
 Thumbs.db

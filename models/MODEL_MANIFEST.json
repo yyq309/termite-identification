@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2026-11-27",
+  "storage": "Git LFS",
+  "models": [
+    {
+      "path": "models/candidates/termite_detect_round05_new_scenes.pt",
+      "role": "current_field_candidate",
+      "bytes": 52009739,
+      "sha256": "434967858ab516e66cc2b8a7f89fee3125461df60edc43398b691a6d0a98078f"
+    },
+    {
+      "path": "models/candidates/termite_detect_round04_field_pilot.pt",
+      "role": "field_baseline",
+      "bytes": 52012363,
+      "sha256": "33bbcb7b4aecffa861b39c654768caf474e4f15bfcb6b52f5cbf40707a7084e4"
+    },
+    {
+      "path": "models/candidates/termite_detect_hardneg_openneg_round03.pt",
+      "role": "historical_comparison",
+      "bytes": 52003083,
+      "sha256": "c31f837450353becedfabd66616efd79f6a34e5af120eb9cfbb3ca2fc121e0a3"
+    }
+  ]
+}

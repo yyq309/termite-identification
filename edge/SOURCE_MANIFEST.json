@@ -1,0 +1,276 @@
+{
+  "snapshot_date": "2026-11-27",
+  "operational_identifiers": "replaced with placeholders; not a live deployment package",
+  "files": [
+    {
+      "path": "edge/requirements.txt",
+      "source_sha256": "90d4fafc192975eafde11ffab519beb9b0867148366fda8ec7b1bff63cb8ba9c",
+      "published_sha256": "90d4fafc192975eafde11ffab519beb9b0867148366fda8ec7b1bff63cb8ba9c"
+    },
+    {
+      "path": "edge/config.example.json",
+      "source_sha256": "6ceab2455a040cb7946e32232ff5272d81f3eb711de0e06f57c3af755d44d233",
+      "published_sha256": "536251f77e800291213ed7595104ee65daf454e6c34bddb383aad6cc671f08ad"
+    },
+    {
+      "path": "edge/termite-edge.service.example",
+      "source_sha256": "99d27cffb6dc87336c36be570dd2970b3c3c71f1d97c16d167f848e53ef4f7df",
+      "published_sha256": "99d27cffb6dc87336c36be570dd2970b3c3c71f1d97c16d167f848e53ef4f7df"
+    },
+    {
+      "path": "edge/evaluate_videos.py",
+      "source_sha256": "b4eb7d2cda4afb58fc181a14e35a28d4d5ef411886a510ffe963a294693d45a9",
+      "published_sha256": "b4eb7d2cda4afb58fc181a14e35a28d4d5ef411886a510ffe963a294693d45a9"
+    },
+    {
+      "path": "edge/compare_gates.py",
+      "source_sha256": "250f4fcc6307e608de9c7bbc30bd4fa2bf133f236b5cb16d013029e43fec8390",
+      "published_sha256": "250f4fcc6307e608de9c7bbc30bd4fa2bf133f236b5cb16d013029e43fec8390"
+    },
+    {
+      "path": "edge/audit_reviewed_overlap.py",
+      "source_sha256": "ac73f7b75a11b10d81239ca5d12f33855aa80e9d7e76b192a98d4966c85a56d6",
+      "published_sha256": "ac73f7b75a11b10d81239ca5d12f33855aa80e9d7e76b192a98d4966c85a56d6"
+    },
+    {
+      "path": "edge/prepare_grass_annotation_pack.py",
+      "source_sha256": "1c79dd9fbe2aa9a4c02385117cdc6d3b60e00a9f2558d7a3bbb5ae0db52517e0",
+      "published_sha256": "1c79dd9fbe2aa9a4c02385117cdc6d3b60e00a9f2558d7a3bbb5ae0db52517e0"
+    },
+    {
+      "path": "edge/finalize_grass_annotations.py",
+      "source_sha256": "2ed489422afb55a3f664ac5139e3adf94a020406c7ff24459da333fb601a2867",
+      "published_sha256": "2ed489422afb55a3f664ac5139e3adf94a020406c7ff24459da333fb601a2867"
+    },
+    {
+      "path": "edge/evaluate_reviewed_grass.py",
+      "source_sha256": "b0fdc986188825a6ba6a418a0b09597e612afaf1000d3e1847ccaad747acea58",
+      "published_sha256": "b0fdc986188825a6ba6a418a0b09597e612afaf1000d3e1847ccaad747acea58"
+    },
+    {
+      "path": "edge/grass_annotation_viewer.html",
+      "source_sha256": "b9f72d32dad1d91fde6e65fb58d940f1a1af19e6e847b9b9307f89f03852a45a",
+      "published_sha256": "b9f72d32dad1d91fde6e65fb58d940f1a1af19e6e847b9b9307f89f03852a45a"
+    },
+    {
+      "path": "edge/termite_edge/__init__.py",
+      "source_sha256": "c3a309e31d714cdeaa3299803af8bb5f40e2b021aca385530dd45e2f1d101888",
+      "published_sha256": "c3a309e31d714cdeaa3299803af8bb5f40e2b021aca385530dd45e2f1d101888"
+    },
+    {
+      "path": "edge/termite_edge/alarm.py",
+      "source_sha256": "eed9a5191cd9c71f2c1105ba5435b44a8d21efa2e69e781de1c6bae9e8f0c90c",
+      "published_sha256": "eed9a5191cd9c71f2c1105ba5435b44a8d21efa2e69e781de1c6bae9e8f0c90c"
+    },
+    {
+      "path": "edge/termite_edge/confirmation.py",
+      "source_sha256": "220c2770871a4b36114fdc250c16ef8d43e78563a1e507ece5670d294e3952c1",
+      "published_sha256": "220c2770871a4b36114fdc250c16ef8d43e78563a1e507ece5670d294e3952c1"
+    },
+    {
+      "path": "edge/termite_edge/detection.py",
+      "source_sha256": "36c5763ac1b02b484ee13489413f1269e70c96b640e86bcfec30d6d3e4ab14df",
+      "published_sha256": "36c5763ac1b02b484ee13489413f1269e70c96b640e86bcfec30d6d3e4ab14df"
+    },
+    {
+      "path": "edge/termite_edge/evidence.py",
+      "source_sha256": "39136d45cc2f24479cb13c179fda2365181fc722a8cb1b7f50bd24419fdc6993",
+      "published_sha256": "39136d45cc2f24479cb13c179fda2365181fc722a8cb1b7f50bd24419fdc6993"
+    },
+    {
+      "path": "edge/termite_edge/findings.py",
+      "source_sha256": "673b1d4961a06796d34aeab5ee637d608879f0711117ed3eae8cce73ce49d521",
+      "published_sha256": "673b1d4961a06796d34aeab5ee637d608879f0711117ed3eae8cce73ce49d521"
+    },
+    {
+      "path": "edge/termite_edge/follow.py",
+      "source_sha256": "e080a0e4d1b3eda18d4e734b3d664e16f74017e759cc7a48da35388bc5549486",
+      "published_sha256": "e080a0e4d1b3eda18d4e734b3d664e16f74017e759cc7a48da35388bc5549486"
+    },
+    {
+      "path": "edge/termite_edge/locks.py",
+      "source_sha256": "abb44dd4966b7323eb79f9470d29d9b84d1257eef3428610243f652f6f2597dc",
+      "published_sha256": "abb44dd4966b7323eb79f9470d29d9b84d1257eef3428610243f652f6f2597dc"
+    },
+    {
+      "path": "edge/termite_edge/model_updates.py",
+      "source_sha256": "b4cccfc6924c4eaf29f82efcd6d5659c9da9663822718ddfa33fc87f6fa585dc",
+      "published_sha256": "7a24bd10e0f995d893f7e944b4994ae9d66e287f3e54a612d7f6fd6d7d2b1ab5"
+    },
+    {
+      "path": "edge/termite_edge/service.py",
+      "source_sha256": "c8d4096250266e93b951756208aa0806d0152c91282c912116f040056b70ef96",
+      "published_sha256": "c8d4096250266e93b951756208aa0806d0152c91282c912116f040056b70ef96"
+    },
+    {
+      "path": "edge/termite_edge/sources.py",
+      "source_sha256": "790c335301d3057f97e7080497c508a671cc86fcf387a142beacd605a1860d5d",
+      "published_sha256": "790c335301d3057f97e7080497c508a671cc86fcf387a142beacd605a1860d5d"
+    },
+    {
+      "path": "edge/tests/test_annotation.py",
+      "source_sha256": "0cc5abd73966cd90d3c3eee2f10479405676c5b12403fa837a30e18d19888809",
+      "published_sha256": "0cc5abd73966cd90d3c3eee2f10479405676c5b12403fa837a30e18d19888809"
+    },
+    {
+      "path": "edge/tests/test_core.py",
+      "source_sha256": "77453ab883b028b637ecb04b8ccc5fca8e8d15a4d6230943f9c538ba890695c7",
+      "published_sha256": "748c5811b22b658513bb204c91fadea83173d912fc0727c4340a5915bb284fe3"
+    },
+    {
+      "path": "edge/tests/test_findings.py",
+      "source_sha256": "b8a1d8c633b32e0ffdbc3e30086a00e2993a28a8e363fc4c31b536d01af13a57",
+      "published_sha256": "c453319f565d448c2592fe3c9b76bf6056aba55e4ff9b7eab0efc55076d57416"
+    },
+    {
+      "path": "edge/tests/test_follow_auto.py",
+      "source_sha256": "a4174979cc1f58097ba97137861511579e52cda173109d742933cd5b68cffc32",
+      "published_sha256": "a4174979cc1f58097ba97137861511579e52cda173109d742933cd5b68cffc32"
+    },
+    {
+      "path": "edge/deployment/build_model_release.py",
+      "source_sha256": "92514758c35927e6ccd214054955e64f851dce20a8a100a49a9820a1c5471480",
+      "published_sha256": "92514758c35927e6ccd214054955e64f851dce20a8a100a49a9820a1c5471480"
+    },
+    {
+      "path": "edge/deployment/termite-inference.example.json",
+      "source_sha256": "b1428c78e21a3d46c175961bddbe62cf318cb80b4360f6370b92ceee0d61b70f",
+      "published_sha256": "b1428c78e21a3d46c175961bddbe62cf318cb80b4360f6370b92ceee0d61b70f"
+    },
+    {
+      "path": "edge/deployment/verify_usb_release.py",
+      "source_sha256": "9b981dfea460da463731f30d97c950d53acd2ebd48441c029345702d31c7fddb",
+      "published_sha256": "9b981dfea460da463731f30d97c950d53acd2ebd48441c029345702d31c7fddb"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/00_verify_package.py",
+      "source_sha256": "411de352ee1c2dd20be5b9dda04752687682a41f3fe4a6862f7584b019d39a23",
+      "published_sha256": "411de352ee1c2dd20be5b9dda04752687682a41f3fe4a6862f7584b019d39a23"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/01_collect_environment.py",
+      "source_sha256": "a2e47be081793d5a02c35f093f4515c700740e5a77aeb96e6b63f230f9d0d0bb",
+      "published_sha256": "a2e47be081793d5a02c35f093f4515c700740e5a77aeb96e6b63f230f9d0d0bb"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/02_check_camera.py",
+      "source_sha256": "100f355468236d287246ba20669ba52512130a880b53bdb08f86d0a3db2bde45",
+      "published_sha256": "100f355468236d287246ba20669ba52512130a880b53bdb08f86d0a3db2bde45"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/03_check_model.py",
+      "source_sha256": "3a192b1fd3591e9f88cd5960e672178d09991bc16e9a3a012da0aaee50f2bf4c",
+      "published_sha256": "3a192b1fd3591e9f88cd5960e672178d09991bc16e9a3a012da0aaee50f2bf4c"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/04_run_local_test.py",
+      "source_sha256": "0986a419bebb65546c8d49ead39dadc370a397d3f3c7a3f8a095e5bf0c7532d9",
+      "published_sha256": "0986a419bebb65546c8d49ead39dadc370a397d3f3c7a3f8a095e5bf0c7532d9"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/05_test_mqtt.py",
+      "source_sha256": "14f8fbe232e41880a21a2b25c597243fdc430e2e627b960a068bb3932f51fed5",
+      "published_sha256": "14f8fbe232e41880a21a2b25c597243fdc430e2e627b960a068bb3932f51fed5"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/06_run_live_mqtt.py",
+      "source_sha256": "720a761caf9016e8ab364f869062303e378c730f211d047a656763445f43aebe",
+      "published_sha256": "11fa70f05b5a0b7a1ecf7fb094d86d7688b7e71143aadf21a0ca61688e7fbcbf"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/07_rtk_bridge.py",
+      "source_sha256": "d02e78614a5cfab2d3444003f9a91dcd306b8fd54dd9fd9afb4d70d8fee127bf",
+      "published_sha256": "d02e78614a5cfab2d3444003f9a91dcd306b8fd54dd9fd9afb4d70d8fee127bf"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/08_run_follow_auto.py",
+      "source_sha256": "a0e7cf029f2fd5efaa99a0498b14dce19b5b62d721dbbd255115c4ce0b0b80c0",
+      "published_sha256": "146f18e1ab68bb24f23bd2d9d01ceb024351fe5393aa38a382917ad319deb4c0"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/09_install_follow_service.py",
+      "source_sha256": "f29eacb4c5f2a413b7697645951e17d5d5b2c802fee042c93de610c315bc2eb4",
+      "published_sha256": "97600523145461af5c80fa3308c55c0418b7d4089149d8023e31294ad5804e45"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/__init__.py",
+      "source_sha256": "1b861e1019cfede7f5760a61292425f723055f8ee5e46f16b97a328733411846",
+      "published_sha256": "1b861e1019cfede7f5760a61292425f723055f8ee5e46f16b97a328733411846"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/cloud_common.py",
+      "source_sha256": "83f566d87d8f973c63f714c65f4defc878523424c963aa531a16bf03206c2bb0",
+      "published_sha256": "2afa821f6bbc35e1e4c43cce335beab6527b06f4bffdc1b7a0993e48540ffc21"
+    },
+    {
+      "path": "edge/deployment/usb_template/tools/common.py",
+      "source_sha256": "c779f6589a2ad8680f8d170a7d3f7afda5707abaf43656d6544a0d726f8639a5",
+      "published_sha256": "c779f6589a2ad8680f8d170a7d3f7afda5707abaf43656d6544a0d726f8639a5"
+    },
+    {
+      "path": "edge/deployment/usb_template/tests/test_camera_source.py",
+      "source_sha256": "f42217dda9282cf0a1da53b86a25bd74c22808ea7628e9b5f15953dcf1949799",
+      "published_sha256": "1b827821723d6945e9edb5e7236006d575b606a10e2044dcd85b28136927a2fa"
+    },
+    {
+      "path": "edge/deployment/usb_template/tests/test_cloud_tools.py",
+      "source_sha256": "50ad44f20ebfd432757cc762d3719fdc8670a7be46fa1b5a2fdcf2fee4d55e23",
+      "published_sha256": "a8f90803c5e3709f5111729147e23e3ccf9b4dd107f0ae7d2e8c295e9c8f6da6"
+    },
+    {
+      "path": "edge/deployment/usb_template/tests/test_deployment_tools.py",
+      "source_sha256": "c84ee76afaf84e9386121cfa59c2d7c9e0b3e1d7f92d6c5083ebbe300f8916a0",
+      "published_sha256": "c84ee76afaf84e9386121cfa59c2d7c9e0b3e1d7f92d6c5083ebbe300f8916a0"
+    },
+    {
+      "path": "edge/deployment/usb_template/tests/test_follow_service_installer.py",
+      "source_sha256": "92ffdac430d7ae8a9d02cff9b3307814c3fc48421ae01e682966a1ff3fda5aef",
+      "published_sha256": "92ffdac430d7ae8a9d02cff9b3307814c3fc48421ae01e682966a1ff3fda5aef"
+    },
+    {
+      "path": "edge/deployment/usb_template/tests/test_follow_service_runtime.py",
+      "source_sha256": "fbfdbed082716fe13bd79d485cdc8af9030045d8aa63d5b7191e1110d26ad933",
+      "published_sha256": "b82d21ed97a9df52398ccad2d2228594f3b388d941c0c8c83de562d88bb893c2"
+    },
+    {
+      "path": "edge/deployment/usb_template/docs/FOLLOW_AUTO.md",
+      "source_sha256": "f5b4d221c3582019ad97104e8fb55f54f12fb1e3031387bce9fd9b9934b53442",
+      "published_sha256": "a01eaf6d16ec09de00d3dc0dea2761543375502ffef61dccd7217d78c2f4a3ad"
+    },
+    {
+      "path": "edge/deployment/usb_template/docs/FOLLOW_SERVICE.md",
+      "source_sha256": "74212672dbe7fb07147180f58825948f430fafed418a0c9f2482a10f3dba6999",
+      "published_sha256": "8d4b2f1e9172d36ef06824239df05473d7893085a1a6b4392f6908757553c421"
+    },
+    {
+      "path": "edge/deployment/usb_template/docs/MULTI_FINDING.md",
+      "source_sha256": "f743a97342c0fdf63505afa349a275083a3d1c2fb4e9fdc35798f1540829ede6",
+      "published_sha256": "f743a97342c0fdf63505afa349a275083a3d1c2fb4e9fdc35798f1540829ede6"
+    },
+    {
+      "path": "edge/deployment/usb_template/docs/RTK_EVIDENCE.md",
+      "source_sha256": "5f123fa29647cae77cd7594ad2bb94215ac7453c31593dc02d922311d2c0d4ac",
+      "published_sha256": "5f123fa29647cae77cd7594ad2bb94215ac7453c31593dc02d922311d2c0d4ac"
+    },
+    {
+      "path": "edge/deployment/usb_template/config.local_test.json",
+      "source_sha256": "0cd5b68e6c01f0b01435c8f1cf41c1e0518fa9c47e679877bc0939a2c310c646",
+      "published_sha256": "2b28db40807e9dd417a2c6f05a580be70a3182c626c57a086d3d4d0cc7154417"
+    },
+    {
+      "path": "edge/deployment/usb_template/config.mqtt.example.json",
+      "source_sha256": "fc8b864f48859787aed4f57705d2bcb5d88f02a1c68ee618495bdfbfec30c580",
+      "published_sha256": "3b08b20fab467aa75539beca9bef68fae3a30b958ac831e9000ca5dd9dab6366"
+    },
+    {
+      "path": "edge/deployment/usb_template/START_HERE.txt",
+      "source_sha256": "54b4a7079e3fd865fe7aa09589ff9fad3b217a85a83d8babf3cfd21202481045",
+      "published_sha256": "54b4a7079e3fd865fe7aa09589ff9fad3b217a85a83d8babf3cfd21202481045"
+    },
+    {
+      "path": "edge/deployment/usb_template/部署操作说明.md",
+      "source_sha256": "a1dbe72ba2807b3beee8bf7f8edac18015aba4348e4d2a0d8ed15f06350152e5",
+      "published_sha256": "ef37ff6733dea35bc6210c5eddd21e9f60909c9a89da939235a61cf88b3470a3"
+    }
+  ]
+}

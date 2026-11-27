@@ -1,0 +1,33 @@
+{
+  "splits": {
+    "train": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      11,
+      13,
+      14,
+      15,
+      18,
+      19,
+      21
+    ],
+    "val": [
+      3,
+      10,
+      17
+    ],
+    "test": [
+      4,
+      8,
+      12,
+      16,
+      20
+    ]
+  },
+  "excluded_positive_scene": 9,
+  "unpaired_empty_test_image": "无白蚁空场景/124_Color.png",
+  "reason": "86/87 contain no visually confirmed target; empty images 88-121 precede their positive pair."
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>草地场景白蚁标注审核</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    body { margin: 0; background: #111827; color: #e5e7eb; }
+    header { padding: 12px 18px; background: #1f2937; border-bottom: 1px solid #374151; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    .small { font-size: 12px; color: #9ca3af; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); height: calc(100vh - 67px); }
+    aside { overflow: auto; border-right: 1px solid #374151; padding: 8px; }
+    .frame-button { width: 100%; text-align: left; margin: 2px 0; padding: 7px; border: 1px solid #374151; border-radius: 5px; background: #1f2937; color: #e5e7eb; cursor: pointer; }
+    .frame-button.active { border-color: #60a5fa; background: #1e3a8a; }
+    .frame-button.done { border-left: 5px solid #10b981; }
+    .frame-button.uncertain { border-left: 5px solid #f59e0b; }
+    main { min-width: 0; display: flex; flex-direction: column; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 12px; background: #1f2937; border-bottom: 1px solid #374151; }
+    button, select { background: #374151; color: white; border: 1px solid #4b5563; border-radius: 5px; padding: 6px 9px; cursor: pointer; }
+    button:hover { background: #4b5563; }
+    button.primary { background: #1d4ed8; }
+    .selected { outline: 2px solid #60a5fa; }
+    .canvas-area { overflow: auto; flex: 1; padding: 12px; background: #0b1020; }
+    canvas { display: block; cursor: crosshair; border: 1px solid #64748b; }
+    .details { padding: 9px 12px; background: #1f2937; border-top: 1px solid #374151; }
+    textarea { width: min(800px, 90%); height: 36px; background: #111827; color: white; border: 1px solid #4b5563; }
+    .warning { color: #fbbf24; }
+    @media (max-width: 800px) { .layout { grid-template-columns: 150px minmax(0, 1fr); } }
+  </style>
+  <script src="manifest.js"></script>
+</head>
+<body>
+<header>
+  <h1>草地第 3 组：白蚁标注审核</h1>
+  <div class="small">66 张干净原始帧 · 黄色虚线＝模型建议（未审核） · 青色实线＝你确认的框 · 所有数据只保存在当前浏览器，完成后务必导出 JSON</div>
+</header>
+<div class="layout">
+  <aside id="frameList"></aside>
+  <main>
+    <div class="toolbar">
+      <button id="prev">上一张 ←</button><button id="next">下一张 →</button><button id="nextTodo">下一张未审</button>
+      <strong id="counter"></strong><span id="frameInfo" class="small"></span>
+      <label>缩放 <select id="zoom"><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+    </div>
+    <div class="toolbar">
+      <button id="visible">白蚁可见</button><button id="empty">确定无白蚁</button><button id="uncertain">无法判断</button>
+      <button id="copyProposals">复制建议框</button><button id="undo">撤销最后一框</button><button id="clear">清空人工框</button>
+      <label><input type="checkbox" id="showProposals" checked>显示模型建议</label>
+      <button id="export" class="primary">导出审核 JSON</button>
+    </div>
+    <div class="canvas-area"><canvas id="canvas"></canvas></div>
+    <div class="details">
+      <div id="statusText" class="small"></div>
+      <label>备注（遮挡、模糊、误检物等）：<br><textarea id="notes"></textarea></label>
+      <div class="small warning">正视频中的某一帧也可能没有白蚁；不确定时选“无法判断”，不要强行标为负样本。</div>
+    </div>
+  </main>
+</div>
+<script>
+(() => {
+  const frames = window.GRASS_MANIFEST.frames;
+  const storageKey = 'termite_grass_scene3_annotation_v1';
+  let reviews;
+  try { reviews = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { reviews = {}; }
+  let current = 0, image = new Image(), dragStart = null, dragEnd = null;
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const list = document.getElementById('frameList');
+
+  function entry() { return frames[current]; }
+  function review() {
+    const id = entry().id;
+    if (!reviews[id]) reviews[id] = { status: 'TODO', boxes_xyxy: [], notes: '' };
+    return reviews[id];
+  }
+  function persist() { localStorage.setItem(storageKey, JSON.stringify(reviews)); }
+  function point(event) {
+    const rect = canvas.getBoundingClientRect();
+    return [Math.max(0, Math.min(canvas.width, (event.clientX - rect.left) * canvas.width / rect.width)),
+            Math.max(0, Math.min(canvas.height, (event.clientY - rect.top) * canvas.height / rect.height))];
+  }
+  function drawBox(box, color, dashed = false) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 4;
+    ctx.setLineDash(dashed ? [14, 8] : []);
+    ctx.strokeRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); ctx.restore();
+  }
+  function render() {
+    if (!image.complete || !image.naturalWidth) return;
+    canvas.width = entry().width; canvas.height = entry().height;
+    const zoom = Number(document.getElementById('zoom').value);
+    canvas.style.width = `${canvas.width * zoom}px`;
+    canvas.style.height = `${canvas.height * zoom}px`;
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    if (document.getElementById('showProposals').checked) {
+      for (const suggestion of entry().proposals) drawBox(suggestion.xyxy, '#facc15', true);
+    }
+    for (const box of review().boxes_xyxy) drawBox(box, '#22d3ee');
+    if (dragStart && dragEnd) {
+      drawBox([Math.min(dragStart[0], dragEnd[0]), Math.min(dragStart[1], dragEnd[1]),
+               Math.max(dragStart[0], dragEnd[0]), Math.max(dragStart[1], dragEnd[1])], '#67e8f9', true);
+    }
+    document.getElementById('statusText').textContent =
+      `状态：${review().status} · 人工框 ${review().boxes_xyxy.length} 个 · 模型建议 ${entry().proposals.length} 个（不等于真值）`;
+  }
+  function renderList() {
+    list.replaceChildren();
+    frames.forEach((frame, index) => {
+      const item = document.createElement('button');
+      item.className = 'frame-button' + (index === current ? ' active' : '');
+      const status = reviews[frame.id]?.status || 'TODO';
+      if (status === 'uncertain') item.classList.add('uncertain');
+      else if (status !== 'TODO') item.classList.add('done');
+      item.textContent = `${index + 1}. ${frame.label_intent}  ${frame.time_sec.toFixed(1)}s  建议框${frame.proposals.length}  ${status}`;
+      item.onclick = () => go(index);
+      list.appendChild(item);
+    });
+  }
+  function go(index) {
+    current = (index + frames.length) % frames.length;
+    dragStart = null; dragEnd = null;
+    const frame = entry();
+    document.getElementById('counter').textContent = `${current + 1}/${frames.length}`;
+    document.getElementById('frameInfo').textContent = `${frame.source_video} · 原视频第 ${frame.frame_index} 帧 · ${frame.time_sec.toFixed(1)} 秒`;
+    document.getElementById('notes').value = review().notes || '';
+    for (const status of ['visible', 'empty', 'uncertain']) {
+      document.getElementById(status).classList.toggle('selected', review().status === status);
+    }
+    image = new Image();
+    image.onload = render;
+    image.src = frame.image;
+    renderList();
+  }
+  function setStatus(status) {
+    if (status === 'empty' && review().boxes_xyxy.length) {
+      if (!confirm('确定无白蚁会清空已画的人工框，继续吗？')) return;
+      review().boxes_xyxy = [];
+    }
+    review().status = status; persist(); go(current);
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    dragStart = point(event); dragEnd = dragStart;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!dragStart) return;
+    dragEnd = point(event); render();
+  });
+  canvas.addEventListener('pointerup', event => {
+    if (!dragStart) return;
+    const end = point(event);
+    const box = [Math.min(dragStart[0], end[0]), Math.min(dragStart[1], end[1]),
+                 Math.max(dragStart[0], end[0]), Math.max(dragStart[1], end[1])];
+    dragStart = null; dragEnd = null;
+    if (box[2] - box[0] >= 5 && box[3] - box[1] >= 5) {
+      review().boxes_xyxy.push(box.map(value => Math.round(value * 10) / 10));
+      review().status = 'visible'; persist(); go(current);
+    } else render();
+  });
+  document.getElementById('prev').onclick = () => go(current - 1);
+  document.getElementById('next').onclick = () => go(current + 1);
+  document.getElementById('nextTodo').onclick = () => {
+    for (let offset = 1; offset <= frames.length; offset++) {
+      const index = (current + offset) % frames.length;
+      if (!reviews[frames[index].id] || reviews[frames[index].id].status === 'TODO') { go(index); return; }
+    }
+    alert('全部帧已有状态，请导出审核 JSON。');
+  };
+  document.getElementById('visible').onclick = () => setStatus('visible');
+  document.getElementById('empty').onclick = () => setStatus('empty');
+  document.getElementById('uncertain').onclick = () => setStatus('uncertain');
+  document.getElementById('copyProposals').onclick = () => {
+    if (!entry().proposals.length) return alert('本帧没有模型建议框。');
+    if (entry().label_intent === 'empty' && !confirm('这是空场景：模型框很可能是误检。确实要复制吗？')) return;
+    review().boxes_xyxy.push(...entry().proposals.map(item => [...item.xyxy]));
+    review().status = 'visible'; persist(); go(current);
+  };
+  document.getElementById('undo').onclick = () => { review().boxes_xyxy.pop(); persist(); render(); };
+  document.getElementById('clear').onclick = () => {
+    if (!review().boxes_xyxy.length || confirm('清空本帧全部人工框？')) {
+      review().boxes_xyxy = []; persist(); render();
+    }
+  };
+  document.getElementById('zoom').onchange = render;
+  document.getElementById('showProposals').onchange = render;
+  document.getElementById('notes').oninput = event => { review().notes = event.target.value; persist(); };
+  document.getElementById('export').onclick = () => {
+    const pending = frames.filter(frame => !reviews[frame.id] || reviews[frame.id].status === 'TODO').length;
+    const invalid = frames.filter(frame => reviews[frame.id]?.status === 'visible' && !reviews[frame.id].boxes_xyxy.length).length;
+    if (invalid) return alert(`${invalid} 张标为“白蚁可见”但没有框，请补画或改为“无法判断”。`);
+    if (pending && !confirm(`还有 ${pending} 张未审，仍导出阶段性 JSON 吗？`)) return;
+    const payload = { schema_version: 1, scene: '3', reviewed_at: new Date().toISOString(),
+      source: 'grass_scene3_annotation_pack',
+      frames: frames.map(frame => ({ id: frame.id, image: frame.image,
+        source_video: frame.source_video, frame_index: frame.frame_index,
+        time_sec: frame.time_sec, width: frame.width, height: frame.height,
+        status: reviews[frame.id]?.status || 'TODO',
+        boxes_xyxy: reviews[frame.id]?.boxes_xyxy || [], notes: reviews[frame.id]?.notes || '' })) };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url;
+    link.download = pending ? 'grass_scene3_review_partial.json' : 'grass_scene3_review_complete.json';
+    link.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  document.addEventListener('keydown', event => {
+    if (event.target.tagName === 'TEXTAREA' || event.target.tagName === 'SELECT') return;
+    if (event.key === 'ArrowLeft') go(current - 1);
+    if (event.key === 'ArrowRight') go(current + 1);
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>

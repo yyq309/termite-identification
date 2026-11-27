@@ -1,0 +1,21 @@
+白蚁识别 Jetson U盘测试包 2026-11-10
+
+1. 把整个 termite-edge 文件夹复制到 Jetson 的用户主目录。
+2. 在 Jetson 终端输入：
+   cd ~/termite-edge
+   python3 tools/00_verify_package.py
+   python3 tools/01_collect_environment.py
+3. 如果依赖尚未确认，把 output/environment 中最新的 environment.json 发回。
+   本包没有离线ARM64依赖，不要直接 pip install -r，不要刷机或替换已有CUDA。
+4. 在已确认可用的Jetson Python环境中，逐条执行：
+   python tools/02_check_camera.py
+   python tools/03_check_model.py
+   python tools/04_run_local_test.py --max-frames 100
+5. 真实MQTT也可以测：见“部署操作说明.md”第六节。先复制 config.mqtt.example.json
+   为 config.mqtt.json。05是人工标注的链路测试，06是真实相机识别，二者均要手动确认。
+   密码在终端隐藏输入，不在U盘中。每次最多发送/尝试一条告警。
+6. Ctrl+C 停止。现场日志、图片都在 output 文件夹，拷回来即可排查。
+
+请先完整阅读“部署操作说明.md”。不要同时开启多个相机程序。
+当前权重为Round05候选，草地效果不足。本包是上机联调包，不是验收版或一键安装镜像。
+不控制机器狗运动，不自动配置自启动，不修改阿里云，不关闭任何已有告警。

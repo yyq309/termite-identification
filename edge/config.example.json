@@ -1,0 +1,42 @@
+{
+  "device_code": "DOG-EXAMPLE-01",
+  "model": {
+    "weights": "models/termite.pt",
+    "device": "0",
+    "confidence": 0.65,
+    "tile_size": 640,
+    "tile_overlap": 0.25,
+    "nms_iou": 0.5
+  },
+  "source": {
+    "kind": "directory",
+    "directory": "sample_frames",
+    "frame_interval_seconds": 0.0,
+    "orbbec_wait_ms": 1000,
+    "orbbec_max_timeouts": 10
+  },
+  "confirmation": {
+    "hits": 3,
+    "window": 5,
+    "center_tolerance_px": 60,
+    "cooldown_seconds": 60
+  },
+  "output": {
+    "directory": "output"
+  },
+  "mqtt": {
+    "mode": "dry_run",
+    "host": "",
+    "port": 8883,
+    "ca_file": "",
+    "client_id": "",
+    "username_env": "TERMITE_MQTT_USERNAME",
+    "password_env": "TERMITE_MQTT_PASSWORD",
+    "timeout_seconds": 5,
+    "max_alarm_age_seconds": 10
+  },
+  "telemetry": {
+    "latest_json": "",
+    "max_age_seconds": 10
+  }
+}

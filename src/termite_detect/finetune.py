@@ -42,6 +42,14 @@ def main() -> None:
     ap.add_argument("--name", default="termite_nano_real")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--optimizer", default="AdamW", help="Set explicitly so lr0 is respected; Ultralytics 'auto' overrides lr0.")
+    ap.add_argument("--mosaic", type=float, default=0.5)
+    ap.add_argument("--close-mosaic", type=int, default=10)
+    ap.add_argument("--scale", type=float, default=0.4)
+    ap.add_argument("--translate", type=float, default=0.1)
+    ap.add_argument("--hsv-h", type=float, default=0.015)
+    ap.add_argument("--hsv-s", type=float, default=0.5)
+    ap.add_argument("--hsv-v", type=float, default=0.4)
+    ap.add_argument("--degrees", type=float, default=8.0)
     a = ap.parse_args()
     os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
@@ -52,8 +60,9 @@ def main() -> None:
         patience=a.patience, name=a.name, seed=a.seed,
         optimizer=a.optimizer,
         # keep capture-condition robustness on; real data is already noisy so ease geometric aug
-        mosaic=0.5, close_mosaic=10, scale=0.4, translate=0.1, fliplr=0.5, flipud=0.2,
-        hsv_h=0.015, hsv_s=0.5, hsv_v=0.4, degrees=8.0, verbose=True, plots=True,
+        mosaic=a.mosaic, close_mosaic=a.close_mosaic, scale=a.scale, translate=a.translate,
+        fliplr=0.5, flipud=0.2, hsv_h=a.hsv_h, hsv_s=a.hsv_s, hsv_v=a.hsv_v,
+        degrees=a.degrees, verbose=True, plots=True,
     )
     print("Domain fine-tune done. Re-run bench_latency / bench_falsealarm / eval_sliced on the new best.pt.")
 

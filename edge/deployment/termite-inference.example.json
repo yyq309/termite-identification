@@ -1,0 +1,14 @@
+{
+  "model": {
+    "confidence": 0.65,
+    "tile_size": 640,
+    "tile_overlap": 0.25,
+    "nms_iou": 0.5
+  },
+  "confirmation": {
+    "hits": 3,
+    "window": 5,
+    "center_tolerance_px": 60,
+    "cooldown_seconds": 60
+  }
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Termite recognition on Jetson (Gemini335 RGB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=termite
+WorkingDirectory=/opt/termite-edge
+EnvironmentFile=-/etc/termite-edge/mqtt.env
+ExecStart=/opt/termite-edge/.venv/bin/python -m termite_edge.service --config /opt/termite-edge/config.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
