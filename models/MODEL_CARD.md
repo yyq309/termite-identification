@@ -8,10 +8,20 @@ Round05 是 Gemini335 与 Jetson 联调使用的 YOLOv8m 检测候选，不是�
 常用推理为全图加 640 切片、重叠 0.25、NMS IoU 0.50、置信度 0.65。
 训练使用 RTX 4090，现场不依赖 4090 在线推理。
 
+## Round07 高机位实验候选
+
+文件为 models/candidates/termite_round07_highmount_candidate.pt。
+SHA-256 为 aaa073491c7beadac4fd9ea063a037f9d2d954f7a7e50defd7c67f5ee863bf57。
+以 Round05 为起点，使用 33 张人工复核的 Gemini335 高机位静态照片和历史训练样本微调。
+同一推理参数下，旧场景独立测试仍命中 15/19 个目标，空景误检由 1/6 变为 0/6。
+在已用于训练的高机位照片上，命中数仍为 6/33，出现误检的空景仍为 4/11。
+高机位没有独立测试结果。**仅供离线实验，不替换当前机器狗权重。**
+训练、评估口径及明细汇总见 [Round07 实验](../research/round07/README.md)。
+
 ## 对照权重
 
 候选目录中的 Round04 是校园实拍适配对照，Round03 是较早的困难负样本候选。
-三个候选通过 Git LFS 保存；摘要和大小见 MODEL_MANIFEST.json。
+候选通过 Git LFS 保存；摘要和大小见 MODEL_MANIFEST.json。
 原先已入库的 models/termite_detect_yolov8m.pt 与 models/termite_binary_yolov8m.pt 分别是检测与分类基线，不应混作 Round05。
 本次不重新发布 Round02 大型训练检查点、冗余优化器状态或未经 Jetson 验证的 TensorRT engine。
 

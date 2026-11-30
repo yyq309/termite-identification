@@ -1,11 +1,12 @@
 # Termite Identification
 
-## 最新归档 2026 年 11 月 27 日
+## 最新归档 2026 年 11 月 30 日
 
-当前机器狗白蚁检测采用 **Round05 YOLOv8m 候选权重**。本次同步是代码与模型归档，不是新增训练轮次或验收结论。
+当前机器狗白蚁检测仍采用 **Round05 YOLOv8m 候选权重**。本次新增 Round07 高机位静态照片实验，不是部署更新或验收结论。
 训练在 RTX 4090 上完成；采集、切片推理、人员跟随联动和告警在 Jetson Orin 本地执行。
 
-- [模型与适用边界](models/MODEL_CARD.md)：当前 Round05 和 Round04、Round03 对照权重，使用 Git LFS。
+- [模型与适用边界](models/MODEL_CARD.md)：当前 Round05、Round07 实验候选与历史对照，使用 Git LFS。
+- [Round07 实验](research/round07/README.md)：合并 33 张人工复核的静态照片，旧场景回归未退步，高机位尚无独立测试结论。
 - [最新边缘端源码](edge/README.md)：Gemini335 彩色流、多帧确认、RTK 对齐、带框图片上传、MQTT 告警、跟随自动启停、多点发现分组、签名模型更新。
 - src/termite_detect 与 src/termite_hard_negative：训练与数据划分脚本，修正了先重复困难负样本再划分造成的泄漏。
 - research/round05 与 docs/archive：历史实验和诊断记录，保留样本划分与指标口径。
