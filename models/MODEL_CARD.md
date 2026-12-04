@@ -8,6 +8,13 @@ Round05 是 Gemini335 与 Jetson 联调使用的 YOLOv8m 检测候选，不是�
 常用推理为全图加 640 切片、重叠 0.25、NMS IoU 0.50、置信度 0.65。
 训练使用 RTX 4090，现场不依赖 4090 在线推理。
 
+## Round15 P2 小目标试跑候选
+
+文件为 models/candidates/termite_detect_round15_p2.pt，SHA-256 为 71b0870235c6440c9a765f09e3ce8957d6bd384bd6bdf56a98fef930703a7647。
+本模型新增 P2 小目标分支，有四个检测尺度。与现场 V7 是不同权重，不建议直接替换线上模型。
+同参数下，15 张实拍留出图的目标命中为 4/16（V7：5/16），误框为 10（V7：18）。
+仅用于静态照片试跑；[拉取和试跑方法](../research/round15/README.md)。
+
 ## Round07 高机位实验候选
 
 文件为 models/candidates/termite_round07_highmount_candidate.pt。
